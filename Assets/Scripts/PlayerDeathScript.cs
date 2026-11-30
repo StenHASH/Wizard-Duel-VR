@@ -34,5 +34,8 @@ public class PlayerDeathScript : MonoBehaviour
         if (aim != null) aim.Stop();
         if (movement != null) movement.Stop();
         Debug.Log("Enemy wizard stopped");
+
+        DuelGameOverMenu.Show(controller != null && controller.cameraTransform != null
+            ? controller.cameraTransform.GetComponent<Camera>() : Camera.main);
     }
 }
