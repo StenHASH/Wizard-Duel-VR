@@ -18,7 +18,7 @@ public sealed class DuelGameOverMenu : MonoBehaviour
     private static readonly Color Idle = new Color(.16f, .20f, .32f);
     private static readonly Color Focus = new Color(.45f, .31f, .17f);
 
-    public static void Show(Camera camera)
+    public static void Show(Camera camera, Canvas backdrop = null)
     {
         if (camera == null)
         {
@@ -27,10 +27,10 @@ public sealed class DuelGameOverMenu : MonoBehaviour
         }
         var root = new GameObject("Game Over - world menu", typeof(RectTransform), typeof(Canvas));
         var menu = root.AddComponent<DuelGameOverMenu>();
-        menu.Build(camera);
+        menu.Build(camera, backdrop);
     }
 
-    private void Build(Camera camera)
+    private void Build(Camera camera, Canvas backdrop)
     {
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
@@ -38,7 +38,7 @@ public sealed class DuelGameOverMenu : MonoBehaviour
         // Clear the gaze path and hide the combat HUD without disabling tracking.
         // Reloading the scene restores every original component and collider.
         foreach (var canvas in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
-            if (canvas.gameObject != gameObject) canvas.enabled = false;
+            if (canvas.gameObject != gameObject && canvas != backdrop) canvas.enabled = false;
         foreach (var collider in FindObjectsByType<Collider>(FindObjectsSortMode.None))
             collider.enabled = false;
         foreach (var book in FindObjectsByType<SpellbookUI>(FindObjectsSortMode.None))
@@ -63,6 +63,12 @@ public sealed class DuelGameOverMenu : MonoBehaviour
         var canvasRoot = GetComponent<Canvas>();
         canvasRoot.renderMode = RenderMode.WorldSpace;
         canvasRoot.worldCamera = camera;
+        if (backdrop != null)
+        {
+            // Draw the menu over the player's black fade in both eyes.
+            canvasRoot.overrideSorting = true;
+            canvasRoot.sortingOrder = backdrop.sortingOrder + 1;
+        }
         var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
         Panel("Outer frame", rect, Vector2.zero, new Vector2(1320, 760), Gold);
@@ -83,6 +89,14 @@ public sealed class DuelGameOverMenu : MonoBehaviour
         buttonText = Label("Button label", buttonBorder.transform, "PLAY AGAIN", Vector2.zero, new Vector2(500, 100), 44, Color.white, font, FontStyle.Bold);
         Label("Instructions", rect, "LOOK AT PLAY AGAIN  ·  PRESS SELECT", new Vector2(0, -120), new Vector2(1100, 60), 28, new Color(.75f, .75f, .76f), font);
         Label("Footer", rect, "✧     YOUR DUEL AWAITS     ✧", new Vector2(0, -240), new Vector2(1050, 60), 25, Gold, font);
+        if (backdrop != null)
+        {
+            // Keep the menu readable above the fade even if scenery is nearby.
+            var fadeImage = backdrop.GetComponent<Image>();
+            if (fadeImage != null)
+                foreach (var graphic in GetComponentsInChildren<Graphic>(true))
+                    graphic.material = fadeImage.material;
+        }
         SetHighlight(false);
         Physics.SyncTransforms();
         StartCoroutine(ArmWhenReleased());

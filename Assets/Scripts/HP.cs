@@ -8,6 +8,10 @@ public class HP : MonoBehaviour
     [SerializeField] private bool showValueLabel;
     [SerializeField] private Text valueLabel;
     private float currentHealth;
+    private bool damageLocked;
+
+    // A finished duel cannot be changed by projectiles still in flight.
+    public void LockDamage() { damageLocked = true; }
 
     // Wizard Death
     public event System.Action Died;
@@ -23,7 +27,7 @@ public class HP : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        if (amount <= 0f || currentHealth <= 0f) return;
+        if (damageLocked || amount <= 0f || currentHealth <= 0f) return;
         currentHealth = Mathf.Max(0f, currentHealth - amount);
         RefreshBar();
         if (currentHealth <= 0f)
