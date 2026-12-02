@@ -223,6 +223,7 @@ public class Pickable : MonoBehaviour
         routine = null;
     }
 
+    // For when a wizard with a pickable dies
     public void Drop()
     {
         if (CurrentState != State.Held) return;

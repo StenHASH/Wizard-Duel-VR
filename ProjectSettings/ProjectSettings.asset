@@ -565,7 +565,8 @@ PlayerSettings:
   enableInternalProfiler: 0
   logObjCUncaughtExceptions: 1
   enableCrashReportAPI: 0
-  cameraUsageDescription: Camera access is used to scan your Cardboard viewer's QR code.
+  cameraUsageDescription: Camera access is used to scan your Cardboard viewer's QR
+    code.
   locationUsageDescription: 
   microphoneUsageDescription: 
   bluetoothUsageDescription: 

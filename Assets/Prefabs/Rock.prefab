@@ -118,7 +118,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6191985058604839740}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 10
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -149,6 +149,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f062a46c58b71740a3eb17f3ed6d78b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damage: 5
+  throwSpeed: 20
+  flightTime: 5
+  pickupSpeed: 12
+  settleSpeed: 0.3
+  settleTime: 0.5
+  maxFallTime: 3
   highlightColor: {r: 1, g: 0.95, b: 0.4, a: 1}
   highlightStrength: 0.6
-  isPickable: 1

@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 1705364}
   - component: {fileID: 1705366}
   - component: {fileID: 1705365}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: ChargeBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,7 +205,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 90316799}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: HoldPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221,7 +221,7 @@ Transform:
   m_GameObject: {fileID: 90316798}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.3, z: 1.5}
+  m_LocalPosition: {x: 0, y: 0, z: 1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -269,7 +269,7 @@ GameObject:
   - component: {fileID: 137683759}
   - component: {fileID: 137683761}
   - component: {fileID: 137683760}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: ChargeBarFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -431,7 +431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8299344227374567268, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
       propertyPath: m_Layer
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8587534431325206670, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
       propertyPath: m_Layer
@@ -461,7 +461,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 326950452}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -495,7 +495,7 @@ GameObject:
   - component: {fileID: 407230284}
   - component: {fileID: 407230283}
   - component: {fileID: 407230282}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: EnemyHP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -773,7 +773,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481389329}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 70
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1088,7 +1088,7 @@ GameObject:
   - component: {fileID: 615010705}
   - component: {fileID: 615010704}
   - component: {fileID: 615010703}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: mana
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1301,6 +1301,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1346781921120576505}
     m_Modifications:
+    - target: {fileID: 588101911589663843, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 739689876374196790, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.3
@@ -1341,9 +1345,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3982311328258739671, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4519632042274013300, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4545893245923579040, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
       propertyPath: m_Name
       value: SpellBook
+      objectReference: {fileID: 0}
+    - target: {fileID: 4545893245923579040, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135567308786315363, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805317172271519388, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1765,7 +1789,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 191
+    m_Bits: 1727
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -2065,11 +2089,16 @@ MonoBehaviour:
   - prefab: {fileID: 6191985058604839740, guid: 0211621582b5c124693342b45f72c858, type: 3}
     weight: 5
     scaleRange: {x: 1, y: 1}
+  - prefab: {fileID: 7121493485987452177, guid: ca2d40286c1f8b546aa71fc20ad0b9fc, type: 3}
+    weight: 1
+    scaleRange: {x: 1, y: 1}
   areaSize: {x: 50, y: 50}
   objectCount: 25
   minSpacing: 4
   rayStartHeight: 50
-  avoidPoints: []
+  avoidPoints:
+  - {fileID: 1346781921120576505}
+  - {fileID: 1342926430}
   avoidRadius: 6
   groundMask:
     serializedVersion: 2
@@ -3018,7 +3047,7 @@ GameObject:
   - component: {fileID: 2000002309}
   - component: {fileID: 2000002311}
   - component: {fileID: 2000002310}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: ChargeBarText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3251,7 +3280,7 @@ GameObject:
   - component: {fileID: 2097005846}
   - component: {fileID: 2097005845}
   - component: {fileID: 2097005844}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: HP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3497,6 +3526,18 @@ PrefabInstance:
       propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2046185322852045711, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264755896214766569, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2492709477405958246, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3081413728500806369, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3537,9 +3578,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3292335021791490866, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4637977974817976064, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4831807995650504002, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5113424029737443807, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6215093011848926173, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124976272778758407, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8202630710561113809, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
       propertyPath: m_Name
       value: AIWizard
+      objectReference: {fileID: 0}
+    - target: {fileID: 8202630710561113809, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8299344227374567268, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8587534431325206670, guid: aab39b0d45e6bea4ea5388090f9d2950, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3758,6 +3835,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 588101911589663843, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 739689876374196790, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.75
@@ -3818,12 +3899,32 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3982311328258739671, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4519632042274013300, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4545893245923579040, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
       propertyPath: m_Name
       value: SpellBook
       objectReference: {fileID: 0}
+    - target: {fileID: 4545893245923579040, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6162115987364547310, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
       propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135567308786315363, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7805317172271519388, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
+      propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8271765714788398081, guid: 6dcb5a36a3b911949a224cb83d33c6cb, type: 3}
