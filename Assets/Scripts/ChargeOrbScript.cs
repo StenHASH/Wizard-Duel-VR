@@ -31,15 +31,23 @@ public class ChargeOrbScript : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Explode();
+        // Offset the line-of-sight origin to the impact side of solid cover.
+        Vector3 sightOrigin = transform.position;
+        int obstacleLayer = LayerMask.NameToLayer("Obstacles");
+        if (obstacleLayer >= 0 && collision.gameObject.layer == obstacleLayer && collision.contactCount > 0)
+        {
+            ContactPoint contact = collision.GetContact(0);
+            sightOrigin = contact.point + contact.normal * 0.02f;
+        }
+        Explode(sightOrigin);
     }
 
-    private void Explode()
+    private void Explode(Vector3 sightOrigin)
     {
         if (hasExploded) return; // Other collisions after explosion are ignored
         hasExploded = true;
 
-        DealDamage();
+        DealDamage(sightOrigin);
 
         // Make every collider a trigger so nothing blocks or bounces off the orb
         foreach (Collider c in GetComponentsInChildren<Collider>())
@@ -83,7 +91,7 @@ public class ChargeOrbScript : MonoBehaviour
         Destroy(gameObject, lingerTime);
     }
 
-    private void DealDamage()
+    private void DealDamage(Vector3 sightOrigin)
     {
         // Ignore triggers so orb's own collider isnt counted
         Collider[] hits = Physics.OverlapSphere(transform.position, damageRadius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
@@ -95,8 +103,18 @@ public class ChargeOrbScript : MonoBehaviour
             // Only damage each wizard once (a wizard can have several colliders)
             DamageReceiver target = col.GetComponentInParent<DamageReceiver>();
             if (target == null) target = col.transform.root.GetComponentInChildren<DamageReceiver>();
-            if (target == null || !alreadyHit.Add(target)) continue;
+            if (target == null || alreadyHit.Contains(target)) continue;
             if (!hurtsCaster && target == caster) continue;
+
+            // Only solid cover blocks blast damage; other gameplay hit logic remains unchanged.
+            // Check each collider before deduplicating, so an exposed part can still be hit.
+            Vector3 nearest = col.ClosestPoint(sightOrigin);
+            Vector3 toTarget = nearest - sightOrigin;
+            int obstacleLayer = LayerMask.NameToLayer("Obstacles");
+            if (obstacleLayer >= 0 && toTarget.sqrMagnitude > 0.000001f &&
+                Physics.Raycast(sightOrigin, toTarget.normalized, toTarget.magnitude,
+                    1 << obstacleLayer, QueryTriggerInteraction.Ignore)) continue;
+            alreadyHit.Add(target);
 
             float amount = damage;
             if (useFalloff)

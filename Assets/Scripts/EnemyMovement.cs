@@ -67,14 +67,18 @@ public class EnemyMovement : MonoBehaviour
 
     private void PickDestination()
     {
-        Vector3 candidate;
-        do
+        // Bounded attempts avoid an infinite loop when the wander radius is tiny.
+        for (int i = 0; i < 12; i++)
         {
             Vector2 offset = Random.insideUnitCircle * wanderRadius;
-            candidate = center + new Vector3(offset.x, 0f, offset.y);
-        } while ((candidate - body.position).sqrMagnitude < 1f);
-
-        destination = candidate;
+            Vector3 candidate = center + new Vector3(offset.x, 0f, offset.y);
+            if ((candidate - body.position).sqrMagnitude >= 1f)
+            {
+                destination = candidate;
+                return;
+            }
+        }
+        destination = body.position;
     }
 
     private bool IsBlocked(Vector3 direction, float distance)
@@ -92,9 +96,9 @@ public class EnemyMovement : MonoBehaviour
 
     private void StartPause()
     {
-        float pause = Random.Range(minPause, maxPause);
-        if (pause > 0f) pauseRemaining = pause;
-        else PickDestination();
+        // Re-plan promptly when blocked rather than waiting a full wander pause.
+        pauseRemaining = Mathf.Min(0.5f, Random.Range(minPause, maxPause));
+        if (pauseRemaining <= 0f) PickDestination();
     }
 
     public void Stop()

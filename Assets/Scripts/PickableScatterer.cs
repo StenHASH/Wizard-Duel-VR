@@ -26,6 +26,11 @@ public class PickableScatterer : MonoBehaviour
     public Transform[] avoidPoints;
     public float avoidRadius = 6f;
 
+    [Header("Cover Clearance")]
+    [Tooltip("Layers to keep scattered pickups clear of; also ignored by ground rays.")]
+    public LayerMask coverMask;
+    [Min(0f)] public float coverClearance = 1f;
+
     [Header("Ground")]
     public LayerMask groundMask = ~0;
 
@@ -47,6 +52,7 @@ public class PickableScatterer : MonoBehaviour
 
         int pickable = LayerMask.NameToLayer("Pickable");
         LayerMask mask = groundMask;
+        mask &= ~coverMask.value;
         if (pickable >= 0) mask &= ~(1 << pickable);        // rays pass through existing pickables
 
         int attempts = 0;
@@ -103,6 +109,10 @@ public class PickableScatterer : MonoBehaviour
     // Checks if the spawn point is valid
     private bool IsValid(Vector3 point)
     {
+        // Keep pickups off and away from cover; default mask 0 preserves other scenes.
+        if (coverMask.value != 0 && Physics.CheckSphere(point + Vector3.up * 0.1f,
+            coverClearance, coverMask, QueryTriggerInteraction.Ignore)) return false;
+
         foreach (Vector3 p in placed)
             if ((p - point).sqrMagnitude < minSpacing * minSpacing) return false;
 
